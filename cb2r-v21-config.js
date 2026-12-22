@@ -8,7 +8,7 @@ export const firebaseConfig = {
   appId: "1:364049932430:web:64e498b442055e36b669df"
 };
 
-export const formsEnabled = false;
+export const formsEnabled = true;
 
 export const defaults = {
   raised: 0,
