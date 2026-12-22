@@ -10,6 +10,14 @@ service cloud.firestore {
    allow read: if true;
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['raised','donationUrl','instagram','tiktok','updated']) && request.resource.data.raised is number && request.resource.data.raised >= 0 && request.resource.data.raised <= 1000000 && httpsOrEmpty(request.resource.data.donationUrl) && httpsOrEmpty(request.resource.data.instagram) && httpsOrEmpty(request.resource.data.tiktok) && str(request.resource.data.updated,32);
   }
+  match /public/goal {
+   allow read: if true;
+   allow create, update: if admin()
+     && request.resource.data.keys().hasOnly(['amount'])
+     && request.resource.data.amount is int
+     && request.resource.data.amount >= 1
+     && request.resource.data.amount <= 1000000;
+  }
   match /posts/{id} {
    allow read: if true;
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['title','date','body','image']) && nonempty(request.resource.data.title,120) && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && nonempty(request.resource.data.body,5000) && httpsOrEmpty(request.resource.data.image);
