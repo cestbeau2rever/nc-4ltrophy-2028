@@ -1,0 +1,34 @@
+/* Complément local au studio : aucune modification du CSS global de la V2.2. */
+.studio-pro{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:22px}
+.studio-stage{min-width:0;background:#f9f2e3;border:1px solid #c9bda1;box-shadow:0 3px 12px #293b3110}
+.studio-pro .viewer{min-height:410px;background:#ece3d0;border:0;position:relative;overflow:hidden;padding:0;align-content:center}
+.studio-pro .viewer>img{max-width:100%;width:100%;height:auto;max-height:360px;object-fit:contain;display:block}
+.studio-pro .viewer>[hidden],.studio-pro [hidden]{display:none!important}
+.studio-pro .viewer canvas{height:clamp(330px,39vw,510px);width:100%;display:block;touch-action:none}
+.studio-pro .viewer.active #model-status{position:relative;background:#f9f2e3;margin:0;padding:10px 12px;min-height:36px;font-size:12px;border-top:1px solid #d5c7a8}
+.studio-views,.studio-exports{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 12px;border-top:1px solid #d5c7a8}
+.studio-views button{font:inherit;font-size:12px;font-weight:600;min-height:34px;padding:5px 10px;border:1px solid #a69e87;background:#fff9eb;color:#293b31;border-radius:3px;cursor:pointer}
+.studio-views button:hover:not(:disabled){background:#293b31;color:#fff9eb}
+.studio-exports .button{font-size:12px;padding:8px 10px;min-height:36px}
+.studio-pro-controls{padding:18px;background:#fff9eb;box-shadow:0 3px 12px #293b3110}
+.studio-pro-controls h3{margin:0 0 14px}
+.studio-pro-controls label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+.studio-pro-controls select,.studio-pro-controls input[type=file]{max-width:100%;width:100%;font-size:13px;min-height:38px}
+.studio-pro-controls input[type=range]{width:100%;accent-color:#a63d2b}
+.studio-pro-controls small{display:block;color:#65604f;font-size:11px;line-height:1.45;margin-top:5px}
+.studio-zone-info{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px;background:#eee3c9;border-left:3px solid #a63d2b;margin-top:8px;align-items:start}
+.studio-zone-info strong{color:#a63d2b;white-space:nowrap;font-size:18px}
+.studio-zone-info span{font-size:12px;font-weight:700}.studio-zone-info small{grid-column:1/-1}
+.studio-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+.studio-action-grid .button{padding:9px 5px;min-height:38px;font-size:12px}
+.studio-pro label.studio-check{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.4;margin:0;font-weight:500;cursor:pointer}
+.studio-check input{width:auto!important;min-width:14px;accent-color:#a63d2b}
+.studio-request{width:100%;margin:12px 0;justify-content:center}
+.studio-pro button:disabled{opacity:.48;cursor:not-allowed}
+#studio-markers{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.studio-marker{position:absolute;transform:translate(-50%,-50%);border:1px solid #fff9eb;border-radius:50%;width:27px;height:27px;background:#293b31;color:#fff9eb;font:700 11px/1 sans-serif;display:grid;place-items:center;pointer-events:auto;cursor:pointer;box-shadow:0 1px 5px #0005;padding:0}
+.studio-marker.chosen{background:#a63d2b;outline:2px solid #a63d2b;outline-offset:2px;z-index:2}
+.studio-marker.reserved{background:#777;color:white}
+.studio-pro :focus-visible{outline:2px solid #a63d2b;outline-offset:3px}
+@media(max-width:850px){.studio-pro{grid-template-columns:minmax(0,1fr)}.studio-pro .viewer canvas{height:clamp(310px,57vw,450px)}.studio-pro .viewer{min-height:300px}}
+@media(max-width:480px){.studio-pro .viewer canvas{height:330px}.studio-pro .viewer>img{max-height:240px}.studio-pro-controls{padding:13px}.studio-marker{width:24px;height:24px}.studio-exports{gap:6px}}

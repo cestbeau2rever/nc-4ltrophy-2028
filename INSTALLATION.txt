@@ -1,0 +1,24 @@
+C'EST BEAU 2 REVER — STUDIO SPONSORS V2.3
+
+PRE-REQUIS : la V2.2 du site est deja installee (cb2r-v22-app.js, cb2r-v21-main.js, cb2r-v21.css, configuration Firebase et App Check existantes). Ne pas remplacer ces fichiers ni les regles Firestore.
+
+1. Decompresser l'archive. Dans GitHub, sauvegarder l'ancien sponsors.html.
+2. Importer ces quatre nouveaux fichiers a la racine du depot :
+   cb2r-renault-4-sponsors.glb
+   apercu-4l-sponsors.png
+   cb2r-v23-studio.js
+   cb2r-v23-studio.css
+3. Remplacer sponsors.html par celui fourni. Les cinq fichiers peuvent etre importes en un seul commit, en conservant les noms exacts. Ne pas importer le guide sur le site.
+4. Commit changes. Verifier que le deploiement GitHub Pages est termine. Ouvrir https://cestbeau2rever.github.io/nc-4ltrophy-2028/sponsors.html puis Ctrl+F5.
+5. Cliquer sur Ouvrir le studio 3D. Tester les vues, le choix des zones, l'import de deux logos PNG, la rotation, la taille, la duplication, le deplacement, la suppression et les exports PNG (une vue / quatre vues).
+6. Verifier le formulaire de partenariat. Depuis l'administration, passer une zone en reservee et verifier qu'elle devient indisponible sur la page Partenaires. Restaurer son veritable etat ensuite. Tester en navigation privee egalement.
+7. Si le nouveau studio ne fonctionne pas, remettre l'ancien sponsors.html ; les anciens fichiers n'ont pas besoin d'etre supprimes et aucune migration Firebase n'est necessaire.
+
+Le modele est un vrai GLB derive du fichier fourni. Les logos importes restent dans la memoire du navigateur ; ils ne sont ni stockes dans Firebase ni transmis avec le formulaire. L'export est local. La simulation n'est pas une reservation. Les prix existants sont conserves ; les zones laterales restent a 200–700 EUR, prix exact a confirmer. Les reperes 3D sont indicatifs et reproduisent la numerotation du plan. Le plan et les libelles historiques ne sont pas parfaitement concordants : zone 25 bandeau arriere, zone 26 vitre de hayon, zone 28 bas du hayon dans le dessin, alors que le texte historique dit lunette, hayon, pare-chocs. Confirmer les emplacements et les libelles avant toute convention. Les surfaces vitrees ne doivent pas compromettre la visibilite ni la securite. Les pneus sont une maquette visuelle, pas une validation mecanique.
+
+Tests : GLB charge et rendu hors ligne avec VTK ; intersection geometrique des 29 reperes verifiee ; JavaScript syntaxiquement valide ; interface avant chargement testee dans Chromium a 1440 et 390 px avec etats de zones simules et preselection du formulaire. Le chargement de Three.js via CDN, la projection des logos, l'export WebGL et la connexion Firebase reelle n'ont pas pu etre testes dans cet environnement (acces externe bloque). Les tester apres publication.
+
+Source modele : Renault 4 L Jogging 1982, Configcars / maxipub.
+https://sketchfab.com/3d-models/renault-4-l-jogging-1982-d6e0d703c81b46b4a0b8d6ce0821bdda
+Licence : CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Modifications : teinte ivoire, garnitures neutres, panneau de toit ajuste, optimisation des UV et indices, logo officiel et numero 0224 projetes sur les portes avant, sculptures de pneus tout-terrain ajoutees. Attribution conservee dans le GLB, la page et les exports.
