@@ -25,5 +25,63 @@ save('partner-form',async f=>{const d=textfields(f,['name','url','logo','zone'])
 save('zone-form',f=>fs.setDoc(fs.doc(db,'zones',f.elements.id.value),{status:f.elements.status.value}));
 function startAdminListeners(){const listen=(ref,fn)=>unsubs.push(fs.onSnapshot(ref,fn,()=>status(st,'Lecture impossible. Vérifiez les règles Firebase.','error')));listen(fs.doc(db,'public','settings'),s=>{const d={...defaults,...s.data()};for(const k of ['raised','donationUrl','instagram','tiktok'])$('#settings-form').elements[k].value=d[k]});
 function cards(collection,boxId,titleKey,formId){listen(fs.collection(db,collection),s=>{const box=$('#'+boxId);box.replaceChildren();if(s.empty)box.append(el('p','Aucun élément.'));for(const doc of s.docs){const d=doc.data(),a=el('article');a.append(el('h3',d[titleKey]||d.name));if(collection==='messages'){a.append(el('p',`${d.kind} · ${d.topic} · ${d.email}`,'fine'),el('p',d.createdAt?.toDate?.().toLocaleString('fr-FR')||'','fine'),el('p',d.message,'admin-message'));const reply=el('a','Répondre par e-mail','textlink');reply.href=`mailto:${encodeURIComponent(d.email)}?subject=${encodeURIComponent('Re: '+d.topic)}`;a.append(reply)}else a.append(el('p',d.date||d.zone||'', 'fine'),el('p',d.body||d.url||'','admin-message'));const actions=el('div',null,'admin-action');if(formId){const edit=el('button','Modifier','button outline');edit.addEventListener('click',()=>fill($('#'+formId),{...d,id:doc.id}));actions.append(edit)}const del=el('button','Supprimer','button outline delete');del.addEventListener('click',async()=>{if(!activeUser||!confirm('Supprimer définitivement cet élément ?'))return;try{await fs.deleteDoc(doc.ref);status(st,'Élément supprimé.','success')}catch{status(st,'Suppression impossible.','error')}});actions.append(del);a.append(actions);box.append(a)}})}cards('posts','admin-posts','title','post-form');cards('partners','admin-partners','name','partner-form');cards('messages','admin-inbox','name',null)} }
-async function boot(){if(!configured){if(admin)status($('#admin-status'),'Firebase non configuré. Suivez le guide README.md pour activer cet espace.','error');return}try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const core=await import(base+'firebase-app.js');fs=await import(base+'firebase-firestore.js');const app=core.initializeApp(firebaseConfig);db=fs.getFirestore(app);publicListen();if(admin){au=await import(base+'firebase-auth.js');auth=au.getAuth(app);bindAdmin()}}catch(err){console.error(err);if(admin)status($('#admin-status'),'Firebase indisponible. Vérifiez la configuration et la connexion.','error')}}
+
+async function boot() {
+    if (!configured) {
+        if (admin) {
+            status(
+                $('#admin-status'),
+                'Firebase non configuré.',
+                'error'
+            );
+        }
+        return;
+    }
+
+    try {
+        const base = 'https://www.gstatic.com/firebasejs/11.10.0/';
+
+        const core = await import(base + 'firebase-app.js');
+        const app = core.initializeApp(firebaseConfig);
+
+        // Protection Firebase App Check
+        const ac = await import(base + 'firebase-app-check.js');
+
+        const appCheck = ac.initializeAppCheck(app, {
+            provider: new ac.ReCaptchaEnterpriseProvider(
+                '6LePDE4uAAAAAHD9KP_AzVnS44r9iAzea97mZKj9'
+            ),
+            isTokenAutoRefreshEnabled: true
+        });
+
+        ac.getToken(appCheck, false)
+            .then(() => console.log('App Check : protection active'))
+            .catch(err => console.error('Erreur App Check :', err));
+
+        // Base de données Firestore
+        fs = await import(base + 'firebase-firestore.js');
+        db = fs.getFirestore(app);
+
+        publicListen();
+
+        // Connexion administrateur Google
+        if (admin) {
+            au = await import(base + 'firebase-auth.js');
+            auth = au.getAuth(app);
+            bindAdmin();
+        }
+
+    } catch (err) {
+        console.error(err);
+
+        if (admin) {
+            status(
+                $('#admin-status'),
+                'Firebase indisponible. Vérifiez la configuration.',
+                'error'
+            );
+        }
+    }
+}
+
 boot();
