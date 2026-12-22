@@ -8,8 +8,9 @@
 <title>Espace équipage | C’est Beau 2 Rêver</title>
 <link rel="icon" href="cb2r-logo.webp" type="image/webp">
 <link rel="stylesheet" href="cb2r-v21.css">
+<link rel="stylesheet" href="cb2r-v24-crm.css">
 </head>
-<body data-site-version="2.2"><a class="skip" href="#contenu">Aller au contenu</a>
+<body data-site-version="2.4"><a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
 <div class="wrap nav"><a class="brand" href="index.html"><img src="cb2r-logo.webp" alt="" width="44" height="44"><span>C’est Beau 2 Rêver<small>ÉQUIPAGE 0224 · 4L TROPHY</small></span></a>
 <button class="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">☰</button>
@@ -35,6 +36,88 @@
 <h2>Administration</h2>
 <button class="button outline" id="logout" type="button">Déconnexion</button>
 </div>
+<div class="admin-jump" aria-label="Accès rapide administration">
+  <a class="button outline" href="#crm">CRM Sponsors</a>
+  <a class="button outline" href="#goal-form">Collecte &amp; site</a>
+  <a class="button outline" href="#zone-form">Zones 3D</a>
+  <a class="button outline" href="#admin-inbox">Messages reçus</a>
+</div>
+<section id="crm" aria-labelledby="crm-title">
+  <div class="crm-header">
+    <div><p class="eyebrow">Carnet de route commercial · V2.4</p><h2 id="crm-title">CRM Sponsors</h2><p>Prospection, relances et partenariats. Espace privé.</p></div>
+    <div class="crm-buttons"><button type="button" class="button" id="crm-new" disabled>+ Nouvelle entreprise</button><button type="button" class="button outline" id="crm-export" disabled>Exporter CSV (Excel)</button></div>
+  </div>
+  <div class="crm-body">
+    <p id="crm-status" class="status" role="status" aria-live="polite">Connexion au CRM…</p>
+    <div class="crm-metrics" aria-label="Indicateurs commerciaux">
+      <div class="crm-metric"><span>Entreprises suivies</span><strong id="crm-count">—</strong></div>
+      <div class="crm-metric"><span>Propositions ouvertes</span><strong id="crm-pipeline-value">—</strong></div>
+      <div class="crm-metric"><span>Signés / promis</span><strong id="crm-signed">—</strong></div>
+      <div class="crm-metric"><span>Encaissés</span><strong id="crm-paid">—</strong></div>
+    </div>
+    <p class="fine" id="crm-target">Objectif du site : 15 000 €. Les encaissements CRM ne modifient pas la cagnotte publique.</p>
+    <progress id="crm-progress" max="15000" value="0" aria-label="Part de l’objectif couverte par les sponsors encaissés"></progress>
+    <div class="crm-due" id="crm-due">Les prochaines relances apparaîtront ici.</div>
+    <div class="crm-pipeline" id="crm-pipeline" aria-label="Étapes de prospection"></div>
+    <div class="crm-work">
+      <div class="crm-card">
+        <h3>Portefeuille entreprises</h3>
+        <div class="crm-filters">
+          <label class="crm-filter-wide">Rechercher<input id="crm-search" type="search" placeholder="Entreprise, contact, e-mail, zone…" maxlength="120"></label>
+          <label>Étape<select id="crm-filter-stage"><option value="">Toutes</option></select></label>
+          <label>Relances<select id="crm-filter-due"><option value="">Toutes</option><option value="due">À faire / en retard</option><option value="upcoming">À venir</option><option value="none">Sans date</option></select></label>
+          <label class="crm-filter-wide">Trier par<select id="crm-sort"><option value="followup">Prochaine relance</option><option value="name">Entreprise (A-Z)</option><option value="updated">Dernière modification</option><option value="amount">Montant proposé</option></select></label>
+        </div>
+        <p class="fine crm-results" id="crm-results" role="status"></p>
+        <div id="crm-list" class="crm-list"></div>
+      </div>
+      <form class="crm-card crm-editor" id="crm-form" hidden>
+        <h3 id="crm-form-title">Nouvelle entreprise</h3>
+        <p class="fine">Les données de cette fiche sont privées. L’activation d’une zone publique est une action séparée.</p>
+        <fieldset><legend>Entreprise et contact</legend><div class="crm-fields">
+          <label class="wide">Entreprise *<input name="company" required maxlength="160" autocomplete="organization"></label>
+          <label>Interlocuteur<input name="contact" maxlength="120" autocomplete="name"></label>
+          <label>Fonction<input name="position" maxlength="100"></label>
+          <label>E-mail<input name="email" type="email" maxlength="160" autocomplete="email"></label>
+          <label>Téléphone<input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
+          <label>Ville<input name="city" maxlength="120"></label>
+          <label>Site internet (HTTPS)<input name="website" type="url" maxlength="500" placeholder="https://…"></label>
+          <label class="wide">Origine du contact<input name="source" maxlength="120" placeholder="Recommandation, salon, formulaire du site…"></label>
+        </div></fieldset>
+        <fieldset><legend>Suivi commercial</legend><div class="crm-fields">
+          <label>Étape<select name="stage" required></select></label>
+          <label>Priorité<select name="priority"><option value="normal">Normale</option><option value="high">Haute</option><option value="low">Basse</option></select></label>
+          <label>Dernier contact<input name="lastContact" type="date"></label>
+          <label>Prochaine relance<input name="nextFollowup" type="date"></label>
+          <label>Rendez-vous (date)<input name="appointmentDate" type="date"></label>
+          <label>Rendez-vous (heure)<input name="appointmentTime" type="time"></label>
+          <label class="wide">Prochaine action<input name="nextAction" maxlength="300" placeholder="Appeler, envoyer le dossier, rendez-vous…"></label>
+        </div></fieldset>
+        <fieldset><legend>Proposition et financement</legend><div class="crm-fields">
+          <label>Montant proposé (€)<input name="proposed" type="number" min="0" max="1000000" step="0.01" required value="0"></label>
+          <label>Montant signé / promis (€)<input name="committed" type="number" min="0" max="1000000" step="0.01" required value="0"></label>
+          <label>Montant encaissé (€)<input name="paid" type="number" min="0" max="1000000" step="0.01" required value="0"></label>
+          <label>Date de signature<input name="signedDate" type="date"></label>
+          <label class="wide">Zone principale envisagée<select name="zone"><option value="">Aucune</option></select></label>
+          <label class="wide">Autres zones / soutien matériel<input name="inKind" maxlength="500" placeholder="Autres emplacements, pièces, équipement…"></label>
+          <p class="fine wide crm-zoneinfo" id="crm-zoneinfo">Aucune zone sélectionnée.</p>
+          <p class="fine wide" id="crm-balance"></p>
+          <label class="wide">Lien vers la proposition / contrat (HTTPS)<input name="proposalUrl" type="url" maxlength="500" placeholder="Lien privé avec accès restreint"></label>
+        </div></fieldset>
+        <fieldset><legend>Notes et historique</legend>
+          <label>Notes privées<textarea name="notes" maxlength="5000" rows="4"></textarea></label>
+          <p class="fine">Journal des actions enregistrées (appels, e-mails, rendez-vous).</p><div id="crm-history">Aucune action enregistrée.</div>
+          <label>Ajouter une action au journal<textarea name="activity" maxlength="500" rows="2" placeholder="Ex. dossier envoyé, rappel prévu lundi"></textarea></label>
+        </fieldset>
+        <div class="crm-buttons"><button type="submit" class="button" id="crm-save">Enregistrer la fiche</button><button type="button" class="button outline" id="crm-cancel">Fermer</button></div>
+        <div class="crm-buttons"><button type="button" class="button outline" id="crm-reserve" hidden>Réserver la zone sur le site</button><button type="button" class="button outline" id="crm-delete" hidden>Supprimer la fiche</button></div>
+        <p class="status" id="crm-form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="crm-card" id="crm-empty-editor"><h3>Une fiche par entreprise</h3><p>Ajoutez un prospect ou ouvrez une fiche existante pour suivre les échanges, les engagements et les paiements.</p><p class="fine">Les demandes reçues peuvent être reprises directement depuis la messagerie de l’administration.</p></div>
+    </div>
+  </div>
+</section>
+
 <div class="admin-grid">
 <form class="form" id="goal-form">
 <h3>Objectif financier</h3>
@@ -182,7 +265,7 @@
 </footer>
 <script src="cb2r-v21-main.js" defer>
 </script>
-<script type="module" src="cb2r-v22-app.js">
+<script type="module" src="cb2r-v24-admin.js">
 </script>
 </body>
 </html>
