@@ -1,1 +1,382 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Administration privée de l’équipage."><title>Espace équipage | C’est Beau 2 Rêver</title><link rel="icon" href="cb2r-logo.webp" type="image/webp"><link rel="stylesheet" href="cb2r-v21.css"></head><body data-site-version="2.1"><a class="skip" href="#contenu">Aller au contenu</a><header class="top"><div class="wrap nav"><a class="brand" href="index.html"><img src="cb2r-logo.webp" alt="" width="44" height="44"><span>C’est Beau 2 Rêver<small>ÉQUIPAGE 0224 · 4L TROPHY</small></span></a><button class="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="projet.html">Le projet</a><a href="sponsors.html">Partenaires</a><a href="journal.html">Journal de bord</a><a href="contact.html">Budget &amp; contact</a><a class="button small" href="contact.html#dons">Nous soutenir</a></nav></div></header><main id="contenu"><section class="intro"><div class="wrap"><p class="eyebrow">Espace privé</p><h1>Le tableau de bord.</h1><p class="lead">Gérez la collecte, les actualités, les partenaires et les demandes reçues.</p></div></section><section class="section wrap"><p id="admin-status" class="status" role="status">Connexion au service…</p><form id="login" class="form narrow" hidden><label>E-mail<input type="email" name="email" required autocomplete="username"></label><label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label><button class="button">Se connecter</button></form><div id="admin-panel" hidden><div class="sectionhead"><h2>Administration</h2><button class="button outline" id="logout">Déconnexion</button></div><div class="admin-grid"><form class="form" id="settings-form"><h3>Collecte & liens</h3><label>Montant récolté (€)<input type="number" name="raised" min="0" max="1000000" required></label><label>Lien de collecte HelloAsso (HTTPS)<input type="url" name="donationUrl" placeholder="https://www.helloasso.com/..."></label><label>Profil Instagram<input type="url" name="instagram"></label><label>Profil TikTok<input type="url" name="tiktok"></label><button class="button">Enregistrer</button></form><form class="form" id="post-form"><h3>Publier une actualité</h3><input type="hidden" name="id"><label>Titre<input name="title" required maxlength="120"></label><label>Date<input type="date" name="date" required></label><label>Texte<textarea name="body" required maxlength="5000" rows="6"></textarea></label><label>Photo (URL HTTPS facultative)<input type="url" name="image"></label><button class="button">Publier / modifier</button><button class="button outline" type="reset">Nouvelle actualité</button></form><form class="form" id="partner-form"><h3>Ajouter un partenaire</h3><input type="hidden" name="id"><label>Nom<input name="name" required maxlength="120"></label><label>Site web (HTTPS)<input type="url" name="url"></label><label>Logo (URL HTTPS)<input type="url" name="logo"></label><label>Zone attribuée<select name="zone"><option value="">Aucune</option><option value="29">Zone 29 — Toit complet (1300 €)</option><option value="1">Zone 1 — Capot central (1100 €)</option><option value="2">Zone 2 — Capot latéral gauche (700 €)</option><option value="3">Zone 3 — Capot latéral droit (700 €)</option><option value="26">Zone 26 — Hayon central (700 €)</option><option value="27">Zone 27 — Coffre bas (500 €)</option><option value="4">Zone 4 — Bandeau pare-brise (400 €)</option><option value="25">Zone 25 — Lunette arrière (400 €)</option><option value="28">Zone 28 — Pare-chocs arrière (300 €)</option><option value="5">Zone 5 — Flanc droit (200 à 700 €)</option><option value="6">Zone 6 — Flanc droit (200 à 700 €)</option><option value="7">Zone 7 — Flanc droit (200 à 700 €)</option><option value="8">Zone 8 — Flanc droit (200 à 700 €)</option><option value="9">Zone 9 — Flanc droit (200 à 700 €)</option><option value="10">Zone 10 — Flanc droit (200 à 700 €)</option><option value="11">Zone 11 — Flanc droit (200 à 700 €)</option><option value="12">Zone 12 — Flanc droit (200 à 700 €)</option><option value="13">Zone 13 — Flanc droit (200 à 700 €)</option><option value="14">Zone 14 — Flanc droit (200 à 700 €)</option><option value="15">Zone 15 — Flanc gauche (200 à 700 €)</option><option value="16">Zone 16 — Flanc gauche (200 à 700 €)</option><option value="17">Zone 17 — Flanc gauche (200 à 700 €)</option><option value="18">Zone 18 — Flanc gauche (200 à 700 €)</option><option value="19">Zone 19 — Flanc gauche (200 à 700 €)</option><option value="20">Zone 20 — Flanc gauche (200 à 700 €)</option><option value="21">Zone 21 — Flanc gauche (200 à 700 €)</option><option value="22">Zone 22 — Flanc gauche (200 à 700 €)</option><option value="23">Zone 23 — Flanc gauche (200 à 700 €)</option><option value="24">Zone 24 — Flanc gauche (200 à 700 €)</option></select></label><button class="button">Enregistrer</button><button class="button outline" type="reset">Nouveau partenaire</button></form><form class="form" id="zone-form"><h3>Disponibilité des zones</h3><label>Zone<select name="id" required><option value="29">Zone 29 — Toit complet (1300 €)</option><option value="1">Zone 1 — Capot central (1100 €)</option><option value="2">Zone 2 — Capot latéral gauche (700 €)</option><option value="3">Zone 3 — Capot latéral droit (700 €)</option><option value="26">Zone 26 — Hayon central (700 €)</option><option value="27">Zone 27 — Coffre bas (500 €)</option><option value="4">Zone 4 — Bandeau pare-brise (400 €)</option><option value="25">Zone 25 — Lunette arrière (400 €)</option><option value="28">Zone 28 — Pare-chocs arrière (300 €)</option><option value="5">Zone 5 — Flanc droit (200 à 700 €)</option><option value="6">Zone 6 — Flanc droit (200 à 700 €)</option><option value="7">Zone 7 — Flanc droit (200 à 700 €)</option><option value="8">Zone 8 — Flanc droit (200 à 700 €)</option><option value="9">Zone 9 — Flanc droit (200 à 700 €)</option><option value="10">Zone 10 — Flanc droit (200 à 700 €)</option><option value="11">Zone 11 — Flanc droit (200 à 700 €)</option><option value="12">Zone 12 — Flanc droit (200 à 700 €)</option><option value="13">Zone 13 — Flanc droit (200 à 700 €)</option><option value="14">Zone 14 — Flanc droit (200 à 700 €)</option><option value="15">Zone 15 — Flanc gauche (200 à 700 €)</option><option value="16">Zone 16 — Flanc gauche (200 à 700 €)</option><option value="17">Zone 17 — Flanc gauche (200 à 700 €)</option><option value="18">Zone 18 — Flanc gauche (200 à 700 €)</option><option value="19">Zone 19 — Flanc gauche (200 à 700 €)</option><option value="20">Zone 20 — Flanc gauche (200 à 700 €)</option><option value="21">Zone 21 — Flanc gauche (200 à 700 €)</option><option value="22">Zone 22 — Flanc gauche (200 à 700 €)</option><option value="23">Zone 23 — Flanc gauche (200 à 700 €)</option><option value="24">Zone 24 — Flanc gauche (200 à 700 €)</option></select></label><label>État<select name="status"><option value="available">Disponible</option><option value="pending">En discussion</option><option value="reserved">Réservée</option></select></label><button class="button">Actualiser</button></form></div><h2>Actualités publiées</h2><div id="admin-posts" class="cards two"></div><h2>Partenaires publiés</h2><div id="admin-partners" class="cards two"></div><h2>Demandes reçues</h2><div id="admin-inbox" class="cards two"></div></div></section></main><footer><div class="wrap footer"><div><div class="brand footerbrand">C’est Beau 2 Rêver</div><p>Deux cousins malouins, une 4L, un rêve.<br>Association loi 1901 · Équipage 0224</p></div><div><a href="mailto:cestbeau2rever@gmail.com">cestbeau2rever@gmail.com</a><a href="dossier_sponsoring.pdf">Dossier de partenariat (PDF)</a><a href="mentions.html">Mentions & confidentialité</a></div><div><a data-social="instagram" hidden>Instagram</a><a data-social="tiktok" hidden>TikTok</a><a href="admin.html">Espace équipage</a><span>Saint-Malo → Maroc · 2028</span></div></div></footer><script src="cb2r-v21-main.js" defer></script><script type="module" src="cb2r-v21-app.js"></script></body></html>
+
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Administration privée de l’équipage.">
+
+    <title>Espace équipage | C’est Beau 2 Rêver</title>
+
+    <link rel="icon" href="cb2r-logo.webp" type="image/webp">
+    <link rel="stylesheet" href="cb2r-v21.css">
+</head>
+
+<body data-site-version="2.1">
+
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <!-- NAVIGATION -->
+
+    <header class="top">
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html">
+                <img src="cb2r-logo.webp" alt="" width="44" height="44">
+                <span>
+                    C’est Beau 2 Rêver
+                    <small>ÉQUIPAGE 0224 · 4L TROPHY</small>
+                </span>
+            </a>
+
+            <button class="menu"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="nav">
+                ☰
+            </button>
+
+            <nav id="nav" aria-label="Navigation principale">
+                <a href="index.html">Accueil</a>
+                <a href="projet.html">Le projet</a>
+                <a href="sponsors.html">Partenaires</a>
+                <a href="journal.html">Journal de bord</a>
+                <a href="contact.html">Budget &amp; contact</a>
+                <a class="button small" href="contact.html#dons">
+                    Nous soutenir
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="contenu">
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro">
+            <div class="wrap">
+                <p class="eyebrow">Espace privé</p>
+                <h1>Le tableau de bord.</h1>
+                <p class="lead">
+                    Gérez la collecte, les actualités,
+                    les partenaires et les demandes reçues.
+                </p>
+            </div>
+        </section>
+
+        <section class="section wrap">
+
+            <!-- CONNEXION GOOGLE -->
+
+            <p id="admin-status" class="status" role="status">
+                Connexion au service…
+            </p>
+
+            <form id="login" class="form narrow" hidden>
+                <button type="submit" class="button">
+                    Se connecter avec Google
+                </button>
+            </form>
+
+            <!-- TABLEAU DE BORD PRIVÉ -->
+
+            <div id="admin-panel" hidden>
+
+                <div class="sectionhead">
+                    <h2>Administration</h2>
+
+                    <button class="button outline"
+                            id="logout"
+                            type="button">
+                        Déconnexion
+                    </button>
+                </div>
+
+                <div class="admin-grid">
+
+                    <!-- GESTION DE LA CAGNOTTE -->
+
+                    <form class="form" id="settings-form">
+
+                        <h3>Collecte &amp; liens</h3>
+
+                        <label>
+                            Montant récolté (€)
+                            <input type="number"
+                                   name="raised"
+                                   min="0"
+                                   max="1000000"
+                                   required>
+                        </label>
+
+                        <label>
+                            Lien de collecte HelloAsso (HTTPS)
+                            <input type="url"
+                                   name="donationUrl"
+                                   placeholder="https://www.helloasso.com/...">
+                        </label>
+
+                        <label>
+                            Profil Instagram
+                            <input type="url" name="instagram">
+                        </label>
+
+                        <label>
+                            Profil TikTok
+                            <input type="url" name="tiktok">
+                        </label>
+
+                        <button class="button" type="submit">
+                            Enregistrer
+                        </button>
+
+                    </form>
+
+                    <!-- JOURNAL DE BORD -->
+
+                    <form class="form" id="post-form">
+
+                        <h3>Publier une actualité</h3>
+
+                        <input type="hidden" name="id">
+
+                        <label>
+                            Titre
+                            <input name="title"
+                                   required
+                                   maxlength="120">
+                        </label>
+
+                        <label>
+                            Date
+                            <input type="date"
+                                   name="date"
+                                   required>
+                        </label>
+
+                        <label>
+                            Texte
+                            <textarea name="body"
+                                      required
+                                      maxlength="5000"
+                                      rows="6"></textarea>
+                        </label>
+
+                        <label>
+                            Photo (URL HTTPS facultative)
+                            <input type="url" name="image">
+                        </label>
+
+                        <button class="button" type="submit">
+                            Publier / modifier
+                        </button>
+
+                        <button class="button outline" type="reset">
+                            Nouvelle actualité
+                        </button>
+
+                    </form>
+
+                    <!-- GESTION DES PARTENAIRES -->
+
+                    <form class="form" id="partner-form">
+
+                        <h3>Ajouter un partenaire</h3>
+
+                        <input type="hidden" name="id">
+
+                        <label>
+                            Nom
+                            <input name="name"
+                                   required
+                                   maxlength="120">
+                        </label>
+
+                        <label>
+                            Site web (HTTPS)
+                            <input type="url" name="url">
+                        </label>
+
+                        <label>
+                            Logo (URL HTTPS)
+                            <input type="url" name="logo">
+                        </label>
+
+                        <label>
+                            Zone attribuée
+
+                            <select name="zone">
+
+                                <option value="">Aucune</option>
+                                <option value="29">Zone 29 — Toit complet (1300 €)</option>
+                                <option value="1">Zone 1 — Capot central (1100 €)</option>
+                                <option value="2">Zone 2 — Capot latéral gauche (700 €)</option>
+                                <option value="3">Zone 3 — Capot latéral droit (700 €)</option>
+                                <option value="26">Zone 26 — Hayon central (700 €)</option>
+                                <option value="27">Zone 27 — Coffre bas (500 €)</option>
+                                <option value="4">Zone 4 — Bandeau pare-brise (400 €)</option>
+                                <option value="25">Zone 25 — Lunette arrière (400 €)</option>
+                                <option value="28">Zone 28 — Pare-chocs arrière (300 €)</option>
+                                <option value="5">Zone 5 — Flanc droit (200 à 700 €)</option>
+                                <option value="6">Zone 6 — Flanc droit (200 à 700 €)</option>
+                                <option value="7">Zone 7 — Flanc droit (200 à 700 €)</option>
+                                <option value="8">Zone 8 — Flanc droit (200 à 700 €)</option>
+                                <option value="9">Zone 9 — Flanc droit (200 à 700 €)</option>
+                                <option value="10">Zone 10 — Flanc droit (200 à 700 €)</option>
+                                <option value="11">Zone 11 — Flanc droit (200 à 700 €)</option>
+                                <option value="12">Zone 12 — Flanc droit (200 à 700 €)</option>
+                                <option value="13">Zone 13 — Flanc droit (200 à 700 €)</option>
+                                <option value="14">Zone 14 — Flanc droit (200 à 700 €)</option>
+                                <option value="15">Zone 15 — Flanc gauche (200 à 700 €)</option>
+                                <option value="16">Zone 16 — Flanc gauche (200 à 700 €)</option>
+                                <option value="17">Zone 17 — Flanc gauche (200 à 700 €)</option>
+                                <option value="18">Zone 18 — Flanc gauche (200 à 700 €)</option>
+                                <option value="19">Zone 19 — Flanc gauche (200 à 700 €)</option>
+                                <option value="20">Zone 20 — Flanc gauche (200 à 700 €)</option>
+                                <option value="21">Zone 21 — Flanc gauche (200 à 700 €)</option>
+                                <option value="22">Zone 22 — Flanc gauche (200 à 700 €)</option>
+                                <option value="23">Zone 23 — Flanc gauche (200 à 700 €)</option>
+                                <option value="24">Zone 24 — Flanc gauche (200 à 700 €)</option>
+
+                            </select>
+                        </label>
+
+                        <button class="button" type="submit">
+                            Enregistrer
+                        </button>
+
+                        <button class="button outline" type="reset">
+                            Nouveau partenaire
+                        </button>
+
+                    </form>
+
+                    <!-- DISPONIBILITÉ DES ZONES -->
+
+                    <form class="form" id="zone-form">
+
+                        <h3>Disponibilité des zones</h3>
+
+                        <label>
+                            Zone
+
+                            <select name="id" required>
+
+                                <option value="29">Zone 29 — Toit complet (1300 €)</option>
+                                <option value="1">Zone 1 — Capot central (1100 €)</option>
+                                <option value="2">Zone 2 — Capot latéral gauche (700 €)</option>
+                                <option value="3">Zone 3 — Capot latéral droit (700 €)</option>
+                                <option value="26">Zone 26 — Hayon central (700 €)</option>
+                                <option value="27">Zone 27 — Coffre bas (500 €)</option>
+                                <option value="4">Zone 4 — Bandeau pare-brise (400 €)</option>
+                                <option value="25">Zone 25 — Lunette arrière (400 €)</option>
+                                <option value="28">Zone 28 — Pare-chocs arrière (300 €)</option>
+                                <option value="5">Zone 5 — Flanc droit (200 à 700 €)</option>
+                                <option value="6">Zone 6 — Flanc droit (200 à 700 €)</option>
+                                <option value="7">Zone 7 — Flanc droit (200 à 700 €)</option>
+                                <option value="8">Zone 8 — Flanc droit (200 à 700 €)</option>
+                                <option value="9">Zone 9 — Flanc droit (200 à 700 €)</option>
+                                <option value="10">Zone 10 — Flanc droit (200 à 700 €)</option>
+                                <option value="11">Zone 11 — Flanc droit (200 à 700 €)</option>
+                                <option value="12">Zone 12 — Flanc droit (200 à 700 €)</option>
+                                <option value="13">Zone 13 — Flanc droit (200 à 700 €)</option>
+                                <option value="14">Zone 14 — Flanc droit (200 à 700 €)</option>
+                                <option value="15">Zone 15 — Flanc gauche (200 à 700 €)</option>
+                                <option value="16">Zone 16 — Flanc gauche (200 à 700 €)</option>
+                                <option value="17">Zone 17 — Flanc gauche (200 à 700 €)</option>
+                                <option value="18">Zone 18 — Flanc gauche (200 à 700 €)</option>
+                                <option value="19">Zone 19 — Flanc gauche (200 à 700 €)</option>
+                                <option value="20">Zone 20 — Flanc gauche (200 à 700 €)</option>
+                                <option value="21">Zone 21 — Flanc gauche (200 à 700 €)</option>
+                                <option value="22">Zone 22 — Flanc gauche (200 à 700 €)</option>
+                                <option value="23">Zone 23 — Flanc gauche (200 à 700 €)</option>
+                                <option value="24">Zone 24 — Flanc gauche (200 à 700 €)</option>
+
+                            </select>
+                        </label>
+
+                        <label>
+                            État
+
+                            <select name="status">
+                                <option value="available">Disponible</option>
+                                <option value="pending">En discussion</option>
+                                <option value="reserved">Réservée</option>
+                            </select>
+                        </label>
+
+                        <button class="button" type="submit">
+                            Actualiser
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- LISTES DES DONNÉES -->
+
+                <h2>Actualités publiées</h2>
+                <div id="admin-posts" class="cards two"></div>
+
+                <h2>Partenaires publiés</h2>
+                <div id="admin-partners" class="cards two"></div>
+
+                <h2>Demandes reçues</h2>
+                <div id="admin-inbox" class="cards two"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+
+    <footer>
+        <div class="wrap footer">
+
+            <div>
+                <div class="brand footerbrand">
+                    C’est Beau 2 Rêver
+                </div>
+
+                <p>
+                    Deux cousins malouins, une 4L, un rêve.<br>
+                    Association loi 1901 · Équipage 0224
+                </p>
+            </div>
+
+            <div>
+                <a href="mailto:cestbeau2rever@gmail.com">
+                    cestbeau2rever@gmail.com
+                </a>
+
+                <a href="dossier_sponsoring.pdf">
+                    Dossier de partenariat (PDF)
+                </a>
+
+                <a href="mentions.html">
+                    Mentions &amp; confidentialité
+                </a>
+            </div>
+
+            <div>
+                <a data-social="instagram" hidden>Instagram</a>
+                <a data-social="tiktok" hidden>TikTok</a>
+                <a href="admin.html">Espace équipage</a>
+                <span>Saint-Malo → Maroc · 2028</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- CHARGEMENT DES SCRIPTS -->
+
+    <script src="cb2r-v21-main.js" defer></script>
+    <script type="module" src="cb2r-v21-app.js?v=3"></script>
+
+</body>
+</html>
