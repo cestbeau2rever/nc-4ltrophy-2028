@@ -435,4 +435,17 @@
       start();
     }
   }
+   /* ------------------------------------------------------------------------
+     11. BANDEAU FIXE ÉQUIPAGE 0224 (injecté automatiquement sur tout le site)
+     ------------------------------------------------------------------------ */
+  const ribbon = document.createElement('div');
+  ribbon.className = 'crew-ribbon';
+  ribbon.innerHTML =
+    '<span class="ribbon-dot" aria-hidden="true"></span>' +
+    '<strong>Équipage N° 0224</strong>' +
+    '<span aria-hidden="true">·</span>' +
+    '<span class="ribbon-names">Nathan &amp; Clément</span>' +
+    '<span class="ribbon-hide-sm" aria-hidden="true">·</span>' +
+    '<span class="ribbon-hide-sm">4L Trophy 2028</span>';
+  document.body.appendChild(ribbon);
 })();
