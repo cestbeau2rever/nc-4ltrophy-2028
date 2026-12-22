@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+  function str(v,n) { return v is string && v.size() <= n; }
+  function nonempty(v,n) { return str(v,n) && v.size() > 0; }
+  function httpsOrEmpty(v) { return str(v,2048) && (v == '' || v.matches('https://.+')); }
+  match /admins/{uid} { allow get: if request.auth != null && request.auth.uid == uid; allow list, write: if false; }
+  match /public/settings {
+   allow read: if true;
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['raised','donationUrl','instagram','tiktok','updated']) && request.resource.data.raised is number && request.resource.data.raised >= 0 && request.resource.data.raised <= 1000000 && httpsOrEmpty(request.resource.data.donationUrl) && httpsOrEmpty(request.resource.data.instagram) && httpsOrEmpty(request.resource.data.tiktok) && str(request.resource.data.updated,32);
+  }
+  match /posts/{id} {
+   allow read: if true;
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['title','date','body','image']) && nonempty(request.resource.data.title,120) && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && nonempty(request.resource.data.body,5000) && httpsOrEmpty(request.resource.data.image);
+   allow delete: if admin();
+  }
+  match /partners/{id} {
+   allow read: if true;
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['name','url','logo','zone']) && nonempty(request.resource.data.name,120) && httpsOrEmpty(request.resource.data.url) && httpsOrEmpty(request.resource.data.logo) && str(request.resource.data.zone,2);
+   allow delete: if admin();
+  }
+  match /zones/{id} {
+   allow read: if true;
+   allow create, update: if admin() && id.matches('([1-9]|[12][0-9])') && request.resource.data.keys().hasOnly(['status']) && request.resource.data.status in ['available','pending','reserved'];
+  }
+  match /messages/{id} {
+   // Public create only, no client can read except authorized admins.
+   allow create: if exists(/databases/$(database)/documents/config/forms) && get(/databases/$(database)/documents/config/forms).data.enabled == true && request.resource.data.keys().hasOnly(['kind','name','email','topic','message','consent','createdAt']) && request.resource.data.kind in ['contact','sponsor'] && nonempty(request.resource.data.name,120) && nonempty(request.resource.data.email,160) && request.resource.data.email.matches('.+@.+[.].+') && nonempty(request.resource.data.topic,80) && nonempty(request.resource.data.message,3000) && request.resource.data.consent == true && request.resource.data.createdAt == request.time;
+   allow read, delete: if admin();
+   allow update: if false;
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
