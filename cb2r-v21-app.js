@@ -1,4 +1,4 @@
-import {firebaseConfig, formsEnabled, defaults} from './cb2r-v21-config.js';
+import {firebaseConfig, formsEnabled, defaults} from './cb2r-v21-config.js?v=5';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
